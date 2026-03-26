@@ -18,8 +18,16 @@ steps:
   inputs:
     provider: 'azurerm'
     command: 'plan'
+- task: TerraformTask@5
+  inputs:
+    provider: 'azurerm'
+    command: 'init'
     workingDirectory: '$(System.DefaultWorkingDirectory)/parent'
-    environmentServiceNameAzureRM: 'tech'
+    backendServiceArm: 'tech'
+    backendAzureRmStorageAccountName: 'santostorage01'
+    backendAzureRmContainerName: 'santocontainer'
+    backendAzureRmKey: 'prod.terraform.tfstate'
+
 - task: TerraformTask@5
   displayName: terraform apply
   inputs:
