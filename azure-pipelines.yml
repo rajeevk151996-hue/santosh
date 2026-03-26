@@ -1,0 +1,29 @@
+trigger: none
+
+pool: rajeevagent
+
+steps: 
+- task: TerraformTask@5
+  displayName: terraform init
+  inputs:
+    provider: 'azurerm'
+    command: 'init'
+    workingDirectory: '$(System.DefaultWorkingDirectory)/parent'
+    backendServiceArm: 'tech'
+    backendAzureRmStorageAccountName: 'rajeev04321'
+    backendAzureRmContainerName: 'milancontainer'
+    backendAzureRmKey: 'babu.tf'
+- task: TerraformTask@5
+  displayName: terraform plan
+  inputs:
+    provider: 'azurerm'
+    command: 'plan'
+    workingDirectory: '$(System.DefaultWorkingDirectory)/parent'
+    environmentServiceNameAzureRM: 'tech'
+- task: TerraformTask@5
+  displayName: terraform apply
+  inputs:
+    provider: 'azurerm'
+    command: 'apply'
+    workingDirectory: '$(System.DefaultWorkingDirectory)/parent'
+    environmentServiceNameAzureRM: 'tech'
